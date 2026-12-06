@@ -217,6 +217,7 @@ String buildReport(const AirQuality &aq)
   bool fix = gps.location.isValid() && gps.location.age() < 2000;
   addField(out, "seq", String(reportCount++)); // lets the receiver spot lost packets
   addField(out, "ms", String(millis()));
+  addField(out, "rssi", WiFi.status() == WL_CONNECTED ? String(WiFi.RSSI()) : String("null"));
   addField(out, "utc", timeValid ? quoted(timeStr) : String("null"));
   addField(out, "fix", fix ? "true" : "false");
   addField(out, "lat", num(gps.location.lat(), 6, fix));
@@ -247,14 +248,43 @@ String buildReport(const AirQuality &aq)
 // WiFi
 // ---------------------------------------------------------------------------
 
+// The ESP32-C3 SuperMini's onboard antenna is poorly matched: at full
+// transmit power its signal is distorted and connections drop even right next
+// to the access point. A lower transmit power is much more reliable on these
+// boards and also avoids current spikes. If the link is still weak, try
+// WIFI_POWER_11dBm or WIFI_POWER_13dBm.
+static const wifi_power_t WIFI_TX_POWER = WIFI_POWER_8_5dBm;
+
+// If WiFi has been down this long, start the connection again from scratch
+// (auto-reconnect sometimes gets stuck).
+static const unsigned long WIFI_RESTART_AFTER_MS = 10000;
+
+// Starts (or restarts) connecting to the receiving ESP32's access point.
+void connectWiFi()
+{
+  WiFi.disconnect();
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  WiFi.setTxPower(WIFI_TX_POWER); // must be set after begin() to take effect
+}
+
+// Logs why the connection dropped, e.g. "reason 200" (beacon timeout = weak
+// signal) or "reason 15" (wrong password).
+void onWiFiDisconnected(WiFiEvent_t event, WiFiEventInfo_t info)
+{
+  Serial.printf("WiFi lost, reason %d\n", info.wifi_sta_disconnected.reason);
+}
+
 // Connects to the receiving ESP32's access point. Waits up to 15 s for the
 // first connection; after that it keeps retrying in the background while GPS
 // and sensor readings carry on.
 void startWiFi()
 {
+  WiFi.persistent(false);       // don't write the credentials to flash each boot
   WiFi.mode(WIFI_STA);
+  WiFi.setSleep(false);         // power saving makes it miss packets from the hub
   WiFi.setAutoReconnect(true);
-  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  WiFi.onEvent(onWiFiDisconnected, ARDUINO_EVENT_WIFI_STA_DISCONNECTED);
+  connectWiFi();
 
   unsigned long start = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - start < 15000)
@@ -325,15 +355,25 @@ void loop()
 
   // Log WiFi connects and drops on the USB serial monitor.
   static bool wasConnected = false;
+  static unsigned long downSince = 0;
   bool connected = WiFi.status() == WL_CONNECTED;
   if (connected != wasConnected)
   {
     if (connected)
-      Serial.printf("WiFi connected to %s, sending to %s:%u\n", WIFI_SSID,
-                    WiFi.gatewayIP().toString().c_str(), RECEIVER_PORT);
+      Serial.printf("WiFi connected to %s (signal %d dBm), sending to %s:%u\n", WIFI_SSID,
+                    WiFi.RSSI(), WiFi.gatewayIP().toString().c_str(), RECEIVER_PORT);
     else
       Serial.println("WiFi disconnected, reconnecting...");
     wasConnected = connected;
+    downSince = millis();
+  }
+
+  // Still down after WIFI_RESTART_AFTER_MS: start connecting again.
+  if (!connected && millis() - downSince >= WIFI_RESTART_AFTER_MS)
+  {
+    Serial.println("WiFi still down, restarting the connection");
+    connectWiFi();
+    downSince = millis();
   }
 
   // No NMEA data at all after 5 s means the GPS is not wired or powered.
