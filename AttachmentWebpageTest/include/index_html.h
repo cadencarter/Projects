@@ -141,6 +141,7 @@ const char PAGE[] PROGMEM = R"rawliteral(
       <div><dt>Satellites</dt><dd id="sats">–</dd></div>
       <div><dt>Accuracy (HDOP)</dt><dd id="hdop">–</dd></div>
       <div><dt>Time (UTC)</dt><dd id="utc">–</dd></div>
+      <div class="wide"><dt>WiFi signal to the hub</dt><dd id="rssi">–</dd></div>
     </dl>
     <footer id="age"></footer>
   </section>
@@ -298,6 +299,8 @@ const char PAGE[] PROGMEM = R"rawliteral(
     set("sats", d.sats === null ? "–" : d.sats);
     set("hdop", fmt(d.hdop, 1, ""));
     set("utc", d.utc ? d.utc.replace("T", " ").replace("Z", "") : "–");
+    set("rssi", d.rssi === null || d.rssi === undefined ? "–"
+      : d.rssi + " dBm (" + (d.rssi >= -60 ? "strong" : d.rssi >= -70 ? "good" : d.rssi >= -80 ? "weak" : "very weak") + ")");
 
     // Freshness and errors from the attachment
     const secs = Math.round((ageMs || 0) / 1000);
