@@ -69,7 +69,7 @@ struct AirQuality
 
 static const float HUM_REFERENCE = 40.0f;                    // ideal relative humidity (%)
 static const float HUM_WEIGHT = 0.25f;                       // humidity share of the score
-static const unsigned long BURN_IN_MS = 5UL * 60UL * 1000UL; // 5 minutes
+static const unsigned long BURN_IN_MS = 4UL * 60UL * 1000UL; // 4 minutes
 
 static float gasBaseline = 0.0f;
 static double burnInSum = 0.0;
@@ -131,9 +131,15 @@ AirQuality calculateAirQuality()
     burnInSum += gas;
     burnInCount++;
 
-    if (millis() - burnInStart < BURN_IN_MS)
+    unsigned long elapsed = millis() - burnInStart;
+    if (elapsed < BURN_IN_MS)
     {
-      aq.rating = "Warming up";
+      // Show the time left, e.g. "Warming up (3:12 left)".
+      static char warmingText[32];
+      unsigned long secsLeft = (BURN_IN_MS - elapsed + 999) / 1000;
+      snprintf(warmingText, sizeof(warmingText), "Warming up (%lu:%02lu left)",
+               secsLeft / 60, secsLeft % 60);
+      aq.rating = warmingText;
       return aq;
     }
 
