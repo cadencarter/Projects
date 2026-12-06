@@ -180,7 +180,41 @@ AirQuality calculateAirQuality()
 // Each report is sent to the receiving ESP32 over WiFi.
 
 static uint32_t reportCount = 0;
-static String latestError = "";
+static String bmeError = "";   // set once at start-up if the sensor is missing
+static String gpsError = "";   // updated continuously by checkGPS()
+
+// Works out whether GPS data is arriving right now, and whether it makes
+// sense. Called every loop; the message is cleared as soon as things are OK.
+void checkGPS()
+{
+  static uint32_t lastChars = 0;
+  static unsigned long lastDataAt = 0;
+  uint32_t chars = gps.charsProcessed();
+  if (chars != lastChars)
+  {
+    lastChars = chars;
+    lastDataAt = millis();
+  }
+
+  String err;
+  if (millis() - lastDataAt > 5000)
+    err = "No data from GPS for 5 s: check GPS TX -> GPIO" + String(GPS_RX_PIN) + ", power and GND";
+  else if (gps.passedChecksum() == 0 && gps.failedChecksum() > 5)
+    err = "GPS data is garbled: check the baud rate (GPS_BAUD) and wiring";
+
+  if (err != gpsError)
+  {
+    gpsError = err;
+    Serial.println(err.length() ? err : String("GPS data OK"));
+  }
+}
+
+String currentError()
+{
+  if (bmeError.length() && gpsError.length())
+    return bmeError + "; " + gpsError;
+  return bmeError.length() ? bmeError : gpsError;
+}
 
 static void addField(String &out, const char *key, const String &value)
 {
@@ -228,6 +262,7 @@ String buildReport(const AirQuality &aq)
   addField(out, "sats", gps.satellites.isValid() ? String(gps.satellites.value()) : String("null"));
   addField(out, "hdop", num(gps.hdop.hdop(), 2, gps.hdop.isValid()));
   addField(out, "gps_chars", String(gps.charsProcessed()));
+  addField(out, "gps_good_sentences", String(gps.passedChecksum()));
   addField(out, "gps_bad_checksums", String(gps.failedChecksum()));
 
   // Environment
@@ -238,7 +273,8 @@ String buildReport(const AirQuality &aq)
   addField(out, "gas_kohm", num(aq.gasKOhms, 2, envValid));
   addField(out, "iaq", num(aq.iaq, 0, aq.valid));
   addField(out, "iaq_rating", quoted(aq.rating));
-  addField(out, "error", latestError.length() ? quoted(latestError.c_str()) : String("null"));
+  String err = currentError();
+  addField(out, "error", err.length() ? quoted(err.c_str()) : String("null"));
 
   out += '}';
   return out;
@@ -339,8 +375,8 @@ void setup()
   }
   else
   {
-    latestError = "BME680 not found, check wiring";
-    Serial.println(latestError);
+    bmeError = "BME680 not found, check wiring";
+    Serial.println(bmeError);
   }
 
   startWiFi();
@@ -349,7 +385,6 @@ void setup()
 void loop()
 {
   static unsigned long lastReport = 0;
-  static bool gpsWarningSent = false;
 
   updateGPS();
 
@@ -376,15 +411,7 @@ void loop()
     downSince = millis();
   }
 
-  // No NMEA data at all after 5 s means the GPS is not wired or powered.
-  if (!gpsWarningSent && millis() > 5000 && gps.charsProcessed() < 10)
-  {
-    if (latestError.length())
-      latestError += "; ";
-    latestError += "No data from GPS, check wiring";
-    Serial.println(latestError);
-    gpsWarningSent = true;
-  }
+  checkGPS();
 
   if (millis() - lastReport >= REPORT_INTERVAL_MS)
   {
