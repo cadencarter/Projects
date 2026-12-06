@@ -21,6 +21,10 @@ static const int GPS_RX_PIN = 20; // ESP32 receives on this pin
 static const int GPS_TX_PIN = 21; // ESP32 transmits on this pin
 static const uint32_t GPS_BAUD = 9600;
 
+// BME680 I2C pins (ESP32-C3 SuperMini).
+static const int BME_SDA_PIN = 6;
+static const int BME_SCL_PIN = 5;
+
 TinyGPSPlus gps;
 HardwareSerial GPSSerial(1);
 
@@ -282,9 +286,9 @@ void setup()
   GPSSerial.setRxBufferSize(1024);
   GPSSerial.begin(GPS_BAUD, SERIAL_8N1, GPS_RX_PIN, GPS_TX_PIN);
 
-  // Uses the board's default I2C pins (SDA = GPIO8, SCL = GPIO9 on the
-  // ESP32-C3-DevKitM-1). Use Wire.begin(SDA, SCL) if wired differently.
-  Wire.begin();
+  // BME680 on I2C: SDA = GPIO6, SCL = GPIO5 (keeps the SuperMini's LED pin
+  // GPIO8 and BOOT pin GPIO9 free).
+  Wire.begin(BME_SDA_PIN, BME_SCL_PIN);
 
   // Most breakout boards use 0x77; some use 0x76. If the sensor is missing,
   // keep running so GPS data is still sent.
