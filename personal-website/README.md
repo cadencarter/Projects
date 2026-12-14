@@ -30,7 +30,7 @@ Personal portfolio site for Caden Carter. Plain HTML, CSS and JavaScript: no bui
   under it. Until then a "photo coming soon" frame is shown. Aim for JPGs about 1600 px wide or smaller.
 - **Headshot / graduation photo:** replace `assets/img/headshot.{jpg,webp}` or `graduation.{jpg,webp}`
   (keep both file types, or change the paths in `content.js`).
-- **Link preview image:** add `assets/img/og-card.jpg` (1200×630) for LinkedIn/iMessage previews.
+- **Link preview image:** `assets/img/og-card.jpg` (1200×630) is what LinkedIn/iMessage show when the link is shared. Replace it any time.
 
 ## Add the resume
 
