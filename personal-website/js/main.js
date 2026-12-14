@@ -65,8 +65,10 @@
     download: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
     external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     copy: '<rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/>',
+    badge: '<circle cx="12" cy="9" r="6"/><path d="M8.5 13.9L7 22l5-3 5 3-1.5-8.1"/><path d="M9.5 9l1.8 1.8L14.8 7.5"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
+    brain: '<path d="M9 4.5A2.5 2.5 0 0 0 6.5 7 3 3 0 0 0 4 10a3 3 0 0 0 1 2.2A3 3 0 0 0 6.5 17a2.5 2.5 0 0 0 5 .5V5A2.5 2.5 0 0 0 9 4.5zM15 4.5A2.5 2.5 0 0 1 17.5 7 3 3 0 0 1 20 10a3 3 0 0 1-1 2.2 3 3 0 0 1-1.5 4.8 2.5 2.5 0 0 1-5 .5"/><path d="M8 10h1.5M14.5 10H16M8.5 14H10M14 14h1.5"/>',
     camera: '<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/>',
   };
   function icon(name, cls) {
@@ -75,7 +77,6 @@
 
   /* --------------------------------------------------------------- hero */
   function renderHero() {
-    var gh = (S.contact.links || []).filter(function (l) { return l.icon === "github" && l.url; })[0];
     $("#top").innerHTML =
       '<div class="wrap hero__inner">' +
         '<div class="hero__text">' +
@@ -90,7 +91,9 @@
           "</div>" +
           '<ul class="hero__meta mono reveal">' +
             "<li>" + icon("pin") + esc(S.location) + "</li>" +
-            (gh ? '<li><a href="' + esc(gh.url) + '" target="_blank" rel="noopener">' + icon("github") + gh.url.replace(/^https?:\/\//, "") + "</a></li>" : "") +
+            (S.contact.links || []).filter(function (l) { return l.url; }).map(function (l) {
+              return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + icon(l.icon) + esc(l.label) + "</a></li>";
+            }).join("") +
           "</ul>" +
         "</div>" +
         '<div class="hero__side reveal">' +
@@ -187,8 +190,10 @@
         '<div class="panel__text">' +
           "<h4>" + fmt(a.name) + "</h4>" +
           '<p class="panel__sum">' + fmt(a.summary) + "</p>" +
-          '<p class="panel__id mono"><span class="c-dim">id&nbsp;→</span> ' + fmt(a.detect) + "</p>" +
-          bullets(a.points) + chips(a.tech) +
+          (a.detect ? '<p class="panel__id mono"><span class="c-dim">id&nbsp;→</span> ' + fmt(a.detect) + "</p>" : "") +
+          bullets(a.points) +
+          (a.credit ? '<p class="credit"><span class="mono c-dim">// credit</span> ' + fmt(a.credit) + "</p>" : "") +
+          chips(a.tech) +
         "</div>" +
         '<div class="panel__media">' + gallery(a) + "</div>" +
       "</div>";
@@ -200,12 +205,12 @@
       '<article class="feature card reveal">' +
         '<div class="feature__top">' +
           '<div class="feature__head">' +
-            '<p class="eyebrow mono"><span class="pulse" aria-hidden="true"></span>featured · ' + esc(f.year) + " · team project</p>" +
+            '<p class="eyebrow mono"><span class="pulse" aria-hidden="true"></span>featured · ' + esc(f.year) + (f.kind ? " · " + esc(f.kind) : "") + "</p>" +
             "<h3>" + esc(f.name) + "</h3>" +
             '<p class="feature__tag">' + fmt(f.tagline) + "</p>" +
             f.overview.map(function (p) { return "<p>" + fmt(p) + "</p>"; }).join("") +
             '<div class="role"><span class="label mono">// my role</span><p>' + fmt(f.role) + "</p></div>" +
-            '<div class="feature__links">' + links + "</div>" +
+            (links ? '<div class="feature__links">' + links + "</div>" : "") +
           "</div>" +
           '<figure class="feature__fig">' + diagram(f.attachments) +
             '<figcaption class="mono">click an attachment to inspect it</figcaption></figure>' +
@@ -221,6 +226,7 @@
           panels +
         "</div>" +
 
+        ((f.beyond || []).length ? '<div class="takeaways"><span class="label mono">// beyond the attachments</span>' + bullets(f.beyond) + "</div>" : "") +
         '<div class="takeaways"><span class="label mono">// what I took away</span>' + bullets(f.takeaways) + "</div>" +
       "</article>" +
       more +
@@ -283,7 +289,13 @@
             '<span class="tl__dates mono">' + fmt(x.dates) + "</span></div>" +
             bullets(x.points) + chips(x.tech) +
           "</div></li>";
-      }).join("") + "</ol></div>";
+      }).join("") + "</ol>" +
+      ((S.earlier || []).length ?
+        '<div class="earlier reveal"><span class="label mono">// earlier work</span><ul>' + S.earlier.map(function (x) {
+          return "<li><span class=\"earlier__org\">" + fmt(x.org) + (x.place ? ' <span class="c-dim">· ' + fmt(x.place) + "</span>" : "") +
+            '</span><span class="earlier__role">' + fmt(x.role) + '</span><span class="earlier__dates mono">' + fmt(x.dates) + "</span></li>";
+        }).join("") + "</ul></div>" : "") +
+      "</div>";
   }
 
   /* ---------------------------------------------------------- education */
@@ -305,7 +317,14 @@
           "</div>" +
           (e.photo ? '<div class="edu__photo">' + picture(e.photo, e.photoAlt || "") + "</div>" : "") +
         "</article>";
-      }).join("") + "</div></div>";
+      }).join("") + "</div>" +
+      ((S.certifications || []).length ?
+        '<div class="certs reveal"><span class="label mono">// certifications</span><ul>' + S.certifications.map(function (c) {
+          return '<li class="cert">' + icon("badge") + "<span><strong>" + fmt(c.name) + "</strong>" +
+            (c.detail ? ' <span class="mono c-dim">' + fmt(c.detail) + "</span>" : "") + "</span>" +
+            (c.year ? '<span class="mono c-dim">' + fmt(c.year) + "</span>" : "") + "</li>";
+        }).join("") + "</ul></div>" : "") +
+      "</div>";
   }
 
   /* ------------------------------------------------------------- skills */
@@ -324,11 +343,10 @@
     var r = S.resume;
     $("#resume").innerHTML = '<div class="wrap">' + secHead("06", "resume", "resume") +
       '<div class="card resume reveal">' +
-        '<div class="resume__preview" id="resumePreview">' +
-          '<object data="' + esc(r.file) + '#toolbar=0&navpanes=0&view=FitH" type="application/pdf" aria-label="Resume preview">' +
-            '<div class="ph">' + icon("download") + '<span class="mono">preview unavailable. Use the buttons.</span></div>' +
-          "</object>" +
-        "</div>" +
+        '<a class="resume__preview" id="resumePreview" href="' + esc(r.file) + '" target="_blank" rel="noopener" aria-label="Open resume PDF">' +
+          (r.preview ? '<img src="' + esc(r.preview) + '" alt="Preview of the first page of the resume" loading="lazy" decoding="async">' :
+            '<div class="ph">' + icon("download") + '<span class="mono">resume.pdf</span></div>') +
+        "</a>" +
         '<div class="resume__text">' +
           "<h3>Resume</h3>" +
           "<p>A one-page summary of my education, experience, projects and skills.</p>" +
@@ -340,18 +358,6 @@
         "</div>" +
       "</div></div>";
 
-    // If the PDF isn't there yet (or the browser can't embed PDFs), show a
-    // clear placeholder instead of an empty frame.
-    var box = $("#resumePreview");
-    function placeholder(msg) {
-      box.innerHTML = '<div class="ph">' + icon("download") + '<span class="mono">' + msg + "</span></div>";
-    }
-    if (location.protocol.indexOf("http") === 0) {
-      fetch(r.file, { method: "HEAD" }).then(function (res) {
-        if (!res.ok) placeholder("resume PDF not added yet");
-      }).catch(function () {});
-    }
-    if (navigator.pdfViewerEnabled === false) placeholder("tap Open to view the PDF");
   }
 
   /* ------------------------------------------------------------ contact */

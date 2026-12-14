@@ -10,6 +10,7 @@
      important first).
    - Images: put files in assets/img/ and give their path below. An empty
      images list shows a "photo coming soon" frame instead.
+   - An optional field left as "" (or an empty list []) is simply hidden.
    ========================================================================= */
 
 window.SITE = {
@@ -21,11 +22,12 @@ window.SITE = {
   focus: [
     "embedded firmware",
     "electrical systems",
+    "drone payloads",
     "IoT devices",
     "hardware that gets tested",
   ],
   intro:
-    "B.S. in Electrical & Computer Engineering from Mississippi State University. I design, build and debug embedded and electrical systems, and I don't call something done until I've measured it.",
+    "Electrical & Computer Engineering graduate from Mississippi State University (Dec 2026). I build embedded systems end to end, from C/C++ firmware and sensor integration to the wireless links and test tooling around them, and I don't call something done until I've measured it.",
   headshot: "assets/img/headshot",          // .webp and .jpg versions both exist
   stats: [
     { value: "3.9", label: "GPA" },
@@ -42,8 +44,8 @@ window.SITE = {
     // Small "how I work" cards next to the bio.
     traits: [
       { icon: "scope", title: "Thorough", text: "Every subsystem is checked on the bench and the limits are written down, not assumed." },
-      { icon: "chip", title: "Embedded first", text: "Microcontrollers, sensors, buses and the firmware that ties them together." },
-      { icon: "bolt", title: "Electrical systems", text: "From reading a schematic to isolating a circuit with an optocoupler." },
+      { icon: "chip", title: "Embedded first", text: "C/C++ on FreeRTOS, Zephyr and bare metal, plus the sensors, buses and radios around it." },
+      { icon: "bolt", title: "Electrical systems", text: "Integrating and troubleshooting hardware, from optocoupler isolation to networked equipment." },
     ],
     hobbies: ["Golf", "Guitar", "Music", "Video games", "Books"],
   },
@@ -53,17 +55,24 @@ window.SITE = {
   // tabs. Add more projects to "more" later; they appear as cards below it.
   featured: {
     name: "Aerial Matrix",
-    tagline: "A modular drone platform: one hub, four swappable attachments, each recognized the moment it's plugged in.",
-    year: "2026",
-    role: "Team project. My work: attachment firmware and hardware integration, the hub's web interface, website development, some app development, and debugging the flight code.",
+    tagline: "An autonomous drone that finds and follows a person, with a modular attachment system for lights, cameras, GPS and sensors.",
+    year: "Dec 2026",
+    kind: "senior design · team project",
+    role: "Attachments Lead & Object Detection Support. I designed the hardware and wrote the software for all four attachments, and helped build and debug the AI tracking, the flight code, the website and the app.",
     links: [
+      // Uncomment / add as you have them; an empty list hides the buttons.
       // { label: "GitHub", url: "https://github.com/..." },
       // { label: "Demo video", url: "https://youtube.com/..." },
-      { label: "TODO: add repo / demo links", url: "" },
     ],
     overview: [
-      "Aerial Matrix gives a drone one standard port for many jobs. An ESP32-S3 hub on the airframe hosts its own Wi-Fi network and a live web dashboard. Whatever is plugged into its USB-C port, it works out which attachment that is from how the attachment ties the `D-` and `D+` lines to ground, then shows that attachment's controls.",
-      "Each attachment is a complete subsystem of its own: lighting, location and air sensing, or on-board AI vision. Each one was brought up and checked on the bench before it went on the drone.",
+      "Aerial Matrix tracks a person with a lightweight YOLO model and follows them, using the target's bounding box to work out which way to move. Payloads aren't built into the airframe: they're swappable attachments that stream their data to the drone over USB and Wi-Fi.",
+      "An ESP32-S3 hub works out which attachment is plugged into its USB-C port from how that attachment ties the `D-` and `D+` lines to ground, then shows that attachment's controls on a live web dashboard. Each attachment is a complete subsystem that was brought up and checked on the bench before it went on the drone.",
+    ],
+    // Work on the project beyond the attachments.
+    beyond: [
+      "Wrote Python test harnesses that simulate flight and attachment inputs, so control logic could be tested without the physical drone.",
+      "Helped design and troubleshoot the YOLO-based tracking system, which turns bounding boxes into vectors to follow the target.",
+      "Debugged flight code, and contributed to the project website and, briefly, the app.",
     ],
     hub: {
       title: "The hub",
@@ -80,7 +89,7 @@ window.SITE = {
         id: "light",
         short: "Light",
         name: "Light attachment",
-        summary: "Drives a commercial six-mode lamp from the hub's web page through an optocoupler.",
+        summary: "Replaces a six-mode lamp's physical button with microcontroller control from the drone's web dashboard.",
         detect: "`D-` and `D+` both pulled to ground",
         points: [
           "The hub presses the lamp's only button by driving `D+` through a 330 Ω resistor into an optocoupler, so the lamp's own circuit stays electrically isolated from the hub.",
@@ -89,13 +98,47 @@ window.SITE = {
           "The page lets the user re-sync the hub if the lamp is ever out of step.",
         ],
         tech: ["ESP32-S3", "Optocoupler", "GPIO timing", "C++", "Web UI"],
+        credit: "",
         images: [],   // e.g. ["assets/img/light-1.jpg", "assets/img/light-2.jpg"]
+      },
+      {
+        id: "grove",
+        short: "Grove AI",
+        name: "Grove Vision AI V2 attachment",
+        summary: "Detects people on-board with a Grove Vision AI V2 and raises an alert line, with no cloud in the loop.",
+        detect: "",
+        points: [
+          "A Seeed XIAO ESP32-C3 requests inferences from the Grove Vision AI V2 over I²C; the model runs on the vision module itself.",
+          "A person (class 0) at 60%+ confidence drives the `D0` alert pin high; any capture error forces it low, so a fault can never look like a detection.",
+          "A browser-based bench viewer (Web Serial) draws the camera's JPEG with its bounding boxes, confidence and timing. The image and the detections come from the same capture, so they always match.",
+          "Memory is capped for the C3 (64 KiB per response), and old frames are cleared on errors or after 20 s so stale images are never shown as live.",
+        ],
+        tech: ["XIAO ESP32-C3", "Grove Vision AI V2", "I²C", "ArduinoJson", "Web Serial", "JavaScript"],
+        // Shown under the bullets. Delete the text if you'd rather not include it.
+        credit: "Teammate Josh helped get the module to flash and reworked my viewer so it's easier to run and view locally.",
+        images: [],
+      },
+      {
+        id: "portenta",
+        short: "Portenta",
+        name: "Portenta H7 vision attachment",
+        summary: "On-board person detection on an Arduino Portenta H7 with the Portenta Vision Shield's camera.",
+        detect: "",
+        points: [
+          "Built on the Arduino Portenta H7, a dual-core (Cortex-M7 + M4) board, with the Portenta Vision Shield's low-power camera.",
+          "Runs person detection on the board itself, so camera frames never have to leave the attachment.",
+          "TODO: how it connects to the drone and what it reports (e.g. USB, Wi-Fi, an alert pin)",
+          "TODO: a result or lesson (frame rate, accuracy, what you had to fix)",
+        ],
+        tech: ["Arduino Portenta H7", "Portenta Vision Shield", "Computer vision", "TODO: language / framework"],
+        credit: "",
+        images: [],
       },
       {
         id: "gps",
         short: "GPS + Env",
         name: "GPS & environment attachment",
-        summary: "Streams position, temperature, humidity, pressure and an air-quality score to the hub over Wi-Fi.",
+        summary: "A low-power wireless payload that streams position, temperature, humidity, pressure and an air-quality score.",
         detect: "Only `D+` pulled to ground, then confirmed by its Wi-Fi data",
         points: [
           "An ESP32-C3 reads an ATGM336H GPS over UART (NMEA at 9600 baud, parsed with TinyGPS++) and a Bosch BME680 over I²C.",
@@ -104,41 +147,13 @@ window.SITE = {
           "Sends a combined JSON report to the hub over UDP every 3 s and recovers its link to the hub on its own.",
         ],
         tech: ["ESP32-C3", "ATGM336H GPS", "BME680", "UART", "I²C", "UDP / JSON"],
-        images: [],
-      },
-      {
-        id: "vision",
-        short: "AI Vision",
-        name: "AI vision attachment",
-        summary: "Detects people on-board with a Grove Vision AI V2 and raises an alert line, with no cloud in the loop.",
-        detect: "TODO: describe how the hub identifies this attachment",
-        points: [
-          "A Seeed XIAO ESP32-C3 requests inferences from a Grove Vision AI V2 over I²C; the model runs on the vision module itself.",
-          "A person (class 0) at 60%+ confidence drives the `D0` alert pin high; any capture error forces it low, so a fault can never look like a detection.",
-          "Built a browser-based bench viewer (Web Serial) that draws the camera's JPEG with its bounding boxes, confidence and timing. The image and the detections come from the same capture, so they always match.",
-          "Memory is capped for the C3 (64 KiB per response), and old frames are cleared on errors or after 20 s so stale images are never shown as live.",
-        ],
-        tech: ["XIAO ESP32-C3", "Grove Vision AI V2", "I²C", "ArduinoJson", "Web Serial", "JavaScript"],
-        images: [],
-      },
-      {
-        id: "att4",
-        short: "TODO",
-        name: "TODO: fourth attachment name",
-        summary: "TODO: one-line summary of the fourth attachment.",
-        detect: "TODO",
-        points: [
-          "TODO: what it does / what problem it solves",
-          "TODO: what you built or debugged on it",
-          "TODO: result or what you learned",
-        ],
-        tech: ["TODO"],
+        credit: "",
         images: [],
       },
     ],
     takeaways: [
       "Bringing up hardware means designing for quirks you only find on the bench, then writing them down.",
-      "One small, well-defined interface (two data lines, one Wi-Fi protocol) keeps four very different subsystems interchangeable.",
+      "One small, well-defined interface (two data lines, one Wi-Fi protocol) keeps very different subsystems interchangeable.",
       "Fail safe: on any error, outputs go to a known state and the UI says so.",
     ],
   },
@@ -154,33 +169,39 @@ window.SITE = {
   ],
 
   /* ------------------------------------------------------------ experience */
-  // Newest first. Add the roles from your resume here (title, org, dates,
-  // 2–4 bullets, tech). Fields left as "TODO…" are outlined on the page.
+  // Newest first.
   experience: [
     {
-      title: "TODO: role (from resume)",
-      org: "Starkville Country Club",
-      place: "Starkville, MS",
-      dates: "TODO: dates",
-      points: ["TODO: 2–4 bullets on what you did"],
-      tech: [],
+      title: "Rapid Response Engineer",
+      org: "Business Communications Inc.",
+      place: "Ridgeland, MS (Remote)",
+      dates: "Aug 2026 – Present",
+      points: [
+        "Diagnose and resolve hardware, software and network issues across interconnected systems in remote environments.",
+        "Perform hardware diagnostics, component replacement and corrective maintenance to restore functionality and minimize downtime.",
+        "Investigate network connectivity and device configuration issues, isolating faults and implementing fixes with minimal supervision.",
+      ],
+      tech: ["Hardware diagnostics", "Networking", "Troubleshooting", "Remote support"],
     },
     {
-      title: "TODO: role",
-      org: "Laurel Country Club",
-      place: "Laurel, MS",
-      dates: "TODO: dates",
-      points: ["TODO: 2–4 bullets on what you did"],
-      tech: [],
+      title: "Managed Services Engineer Intern",
+      org: "Business Communications Inc.",
+      place: "Ridgeland, MS",
+      dates: "Jun 2026 – Jul 2026",
+      points: [
+        "Helped deploy, integrate and configure network infrastructure, including firewalls, managed switches and wireless access points.",
+        "Set up, configured and tested network equipment before deployment to verify it was ready for service.",
+        "Diagnosed hardware and connectivity issues in networked systems alongside experienced engineers.",
+      ],
+      tech: ["Firewalls", "Managed switches", "Wireless APs", "Pre-deployment testing"],
     },
-    {
-      title: "TODO: role",
-      org: "Chick-fil-A",
-      place: "Laurel, MS",
-      dates: "TODO: dates",
-      points: ["TODO: 2–4 bullets on what you did"],
-      tech: [],
-    },
+  ],
+  // Earlier, non-engineering jobs: shown as a compact list under the timeline.
+  // Fill in role and dates, or delete a line to hide it.
+  earlier: [
+    { org: "Starkville Country Club", place: "Starkville, MS", role: "TODO: role", dates: "TODO: dates" },
+    { org: "Laurel Country Club", place: "Laurel, MS", role: "TODO: role", dates: "TODO: dates" },
+    { org: "Chick-fil-A", place: "Laurel, MS", role: "TODO: role", dates: "TODO: dates" },
   ],
 
   /* ------------------------------------------------------------- education */
@@ -191,62 +212,70 @@ window.SITE = {
       minor: "Minor in Mathematics",
       dates: "Dec 2026",
       place: "Starkville, MS",
-      gpa: "3.9",
-      honors: ["TODO: honors, societies, leadership (from resume)"],
-      // Course names only. Check each against your transcript / MSU's
-      // catalog before publishing and swap in your real list.
+      gpa: "3.90",
+      honors: [
+        "Tau Beta Pi, Alumni Relations Coordinator (MS Alpha Chapter)",
+        "Eta Kappa Nu, IEEE-HKN (Gamma Omega Chapter)",
+      ],
       coursework: [
         "Microprocessors",
-        "Digital Devices & Logic Design",
-        "Embedded Systems",
+        "Digital Logic",
         "Computer Architecture",
-        "Electronic Circuits",
+        "Circuits I & II",
         "Signals & Systems",
-        "Digital Signal Processing",
-        "Electromagnetics",
-        "Data Structures",
+        "Data Communications",
+        "Machine Learning with ECE Applications",
+        "Algorithms I",
         "Senior Design (Aerial Matrix)",
       ],
       photo: "assets/img/graduation",
       photoAlt: "Caden at Mississippi State University commencement holding a diploma",
     },
     {
-      school: "Jones County Junior College",
+      school: "Jones County Community College",
       degree: "Associate of Arts",
-      minor: "",
+      minor: "Charles Pickering Honors Institute",
       dates: "May 2024",
       place: "Ellisville, MS",
-      gpa: "3.9",
-      honors: [],
+      gpa: "3.90",
+      honors: [
+        "Charles Pickering Honors Institute Graduate",
+        "2023–2024 Hall of Fame Finalist",
+        "Phi Theta Kappa (Rho Sigma Chapter)",
+      ],
       coursework: [],
     },
+  ],
+  certifications: [
+    { name: "CompTIA Network+", detail: "N10-009", year: "2026" },
   ],
 
   /* ---------------------------------------------------------------- skills */
   // Groups and items are listed most-proficient first.
   skills: [
-    { group: "Languages", icon: "code", items: ["C", "C++", "Python", "JavaScript", "HTML / CSS", "Assembly", "Rust"] },
-    { group: "Embedded & MCUs", icon: "chip", items: ["ESP32 (S3, C3)", "Arduino", "Seeed XIAO", "Raspberry Pi Pico", "Arduino Portenta H7", "FreeRTOS", "Zephyr"] },
-    { group: "Interfaces & Protocols", icon: "bus", items: ["I²C", "UART", "SPI", "GPIO", "Wi-Fi / UDP / HTTP", "USB", "Web Serial"] },
-    { group: "Hardware & Lab", icon: "scope", items: ["Oscilloscopes", "Multimeters", "NI VirtualBench", "Circuit analysis", "Prototyping", "Sensor integration"] },
-    { group: "Tools", icon: "tool", items: ["Git & GitHub", "PlatformIO", "VS Code", "Docker", "Kubernetes", "LaTeX"] },
-    { group: "Operating Systems", icon: "os", items: ["Windows", "Linux"] },
+    { group: "Languages", icon: "code", items: ["C", "C++", "Python", "JavaScript", "HTML / CSS", "Verilog / VHDL"] },
+    { group: "Embedded & RTOS", icon: "chip", items: ["ESP32 (S3, C3)", "FreeRTOS", "Bare metal", "Zephyr RTOS", "Arduino Portenta H7", "Seeed XIAO", "Raspberry Pi Pico"] },
+    { group: "Interfaces & Wireless", icon: "bus", items: ["I²C", "UART", "SPI", "USB", "Wi-Fi", "BLE", "UDP / HTTP"] },
+    { group: "Hardware & Networking", icon: "scope", items: ["Hardware diagnostics", "Oscilloscopes", "NI VirtualBench", "Sensor integration", "Firewalls & switches", "Wireless APs"] },
+    { group: "ML & Data", icon: "brain", items: ["OpenCV", "NumPy", "PyTorch", "Pandas", "YOLO"] },
+    { group: "Tools & OS", icon: "tool", items: ["Git", "PlatformIO", "Linux (Ubuntu, Fedora, Arch, Kali)", "Windows", "Docker", "Kubernetes", "LaTeX", "AI coding assistants"] },
   ],
 
   /* ---------------------------------------------------------------- resume */
   resume: {
-    file: "assets/resume/Caden_Carter_Resume.pdf",   // drop your PDF here with this exact name
-    updated: "TODO: month year",
+    file: "assets/resume/Caden_Carter_Resume.pdf",      // replace this file to update the resume
+    preview: "assets/resume/resume-preview.jpg",       // picture of page 1 (see README to regenerate)
+    updated: "Dec 2026",
   },
 
   /* --------------------------------------------------------------- contact */
   contact: {
-    blurb: "Hiring for embedded or electrical systems roles? I'd like to hear about it. Email is the fastest way to reach me.",
-    email: "TODO@cadencarter.me",                   // shown on the page and used for the mail link
-    note: "TODO: e.g. \"Open to relocation\" (or delete this line)",
+    blurb: "Hiring for embedded, electrical or avionics systems roles? I'd like to hear about it. Email is the fastest way to reach me.",
+    email: "cadenmcarter05@gmail.com",
+    note: "",   // optional, e.g. "Open to relocation"
     links: [
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/caden-m-carter", icon: "linkedin" },
       { label: "GitHub", url: "https://github.com/cadencarter", icon: "github" },
-      { label: "LinkedIn", url: "", icon: "linkedin" },  // TODO: paste your LinkedIn URL
     ],
   },
 };

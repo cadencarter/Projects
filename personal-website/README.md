@@ -32,9 +32,18 @@ Personal portfolio site for Caden Carter. Plain HTML, CSS and JavaScript: no bui
   (keep both file types, or change the paths in `content.js`).
 - **Link preview image:** `assets/img/og-card.jpg` (1200×630) is what LinkedIn/iMessage show when the link is shared. Replace it any time.
 
-## Add the resume
+## Update the resume
 
-Save it as `assets/resume/Caden_Carter_Resume.pdf`. The preview, **Download** and **Open** buttons all use it.
+Replace `assets/resume/Caden_Carter_Resume.pdf` with the new PDF (same name). The **Download** and
+**Open** buttons use it straight away. The small preview is a picture of page 1
+(`assets/resume/resume-preview.jpg`); make a new one by taking a screenshot of page 1 and saving it over
+that file, or with poppler installed:
+
+```bash
+pdftoppm -jpeg -r 80 -f 1 -l 1 -singlefile assets/resume/Caden_Carter_Resume.pdf assets/resume/resume-preview
+```
+
+Also change `resume.updated` in `content.js`.
 
 ## Preview locally
 
