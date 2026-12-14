@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caden Carter | Computer Engineer</title>
+  <meta name="description" content="Caden Carter, computer engineer focused on embedded and electrical systems. Projects, experience, education, skills and resume.">
+  <meta name="author" content="Caden Carter">
+  <link rel="canonical" href="https://cadencarter.me/">
+
+  <!-- Link previews (LinkedIn, iMessage, Slack, ...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cadencarter.me/">
+  <meta property="og:title" content="Caden Carter | Computer Engineer">
+  <meta property="og:description" content="Embedded and electrical systems: projects, experience and resume.">
+  <meta property="og:image" content="https://cadencarter.me/assets/img/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#1a1b26" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e1e2e7" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Set the theme before the page paints, so it never flashes the wrong colors. -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Analytics (free): GoatCounter. Make an account at goatcounter.com, pick a
+       code (e.g. "cadencarter"), then remove the comment markers around the line
+       below and put your code in place of YOURCODE. -->
+  <!-- <script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="Caden Carter, back to top">
+        <span class="brand__prompt">~/</span>caden<span class="brand__cursor" aria-hidden="true">_</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav__links" id="navLinks">
+          <li><a href="#about">about</a></li>
+          <li><a href="#projects">projects</a></li>
+          <li><a href="#experience">experience</a></li>
+          <li><a href="#education">education</a></li>
+          <li><a href="#skills">skills</a></li>
+          <li><a href="#resume">resume</a></li>
+          <li><a href="#contact">contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+        <button class="icon-btn nav__menu" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top"></section>
+    <section class="section" id="about" aria-labelledby="about-h"></section>
+    <section class="section" id="projects" aria-labelledby="projects-h"></section>
+    <section class="section" id="experience" aria-labelledby="experience-h"></section>
+    <section class="section" id="education" aria-labelledby="education-h"></section>
+    <section class="section" id="skills" aria-labelledby="skills-h"></section>
+    <section class="section" id="resume" aria-labelledby="resume-h"></section>
+    <section class="section" id="contact" aria-labelledby="contact-h"></section>
+  </main>
+
+  <footer class="footer">
+    <p><span class="mono">&copy; <span id="year"></span> Caden Carter</span> · Built by hand with HTML, CSS &amp; JS · Colors: Tokyo Night</p>
+  </footer>
+
+  <noscript>
+    <div class="noscript">This site needs JavaScript to show its content. Caden Carter, Computer Engineer, Laurel, MS. GitHub: github.com/cadencarter</div>
+  </noscript>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
