@@ -32,7 +32,6 @@ window.SITE = {
   stats: [
     { value: "3.9", label: "GPA" },
     { value: "Dec '26", label: "B.S. ECE" },
-    { value: "4", label: "attachments" },
   ],
 
   /* ----------------------------------------------------------------- about */
@@ -122,15 +121,14 @@ window.SITE = {
         id: "portenta",
         short: "Portenta",
         name: "Portenta H7 vision attachment",
-        summary: "On-board person detection on an Arduino Portenta H7 with the Portenta Vision Shield's camera.",
+        summary: "The same on-board person detection as the Grove attachment, on faster hardware with a model built in Edge Impulse.",
         detect: "",
         points: [
-          "Built on the Arduino Portenta H7, a dual-core (Cortex-M7 + M4) board, with the Portenta Vision Shield's low-power camera.",
-          "Runs person detection on the board itself, so camera frames never have to leave the attachment.",
-          "TODO: how it connects to the drone and what it reports (e.g. USB, Wi-Fi, an alert pin)",
-          "TODO: a result or lesson (frame rate, accuracy, what you had to fix)",
+          "Does the same job as the Grove Vision AI V2 attachment: spots a person on-board and raises an alert, with no cloud in the loop.",
+          "Built on the Arduino Portenta H7 (dual-core Cortex-M7 + M4) with the Portenta Vision Shield camera; the stronger hardware runs detection at a higher frame rate.",
+          "Built the person-detection model with Edge Impulse and deployed it to run directly on the Portenta.",
         ],
-        tech: ["Arduino Portenta H7", "Portenta Vision Shield", "Computer vision", "TODO: language / framework"],
+        tech: ["Arduino Portenta H7", "Portenta Vision Shield", "Edge Impulse", "TinyML", "Computer vision"],
         credit: "",
         images: [],
       },
@@ -199,8 +197,8 @@ window.SITE = {
   // Earlier, non-engineering jobs: shown as a compact list under the timeline.
   // Fill in role and dates, or delete a line to hide it.
   earlier: [
-    { org: "Starkville Country Club", place: "Starkville, MS", role: "TODO: role", dates: "TODO: dates" },
-    { org: "Laurel Country Club", place: "Laurel, MS", role: "TODO: role", dates: "TODO: dates" },
+    { org: "Starkville Country Club", place: "Starkville, MS", role: "Golf Shop Assistant", dates: "TODO: dates" },
+    { org: "Laurel Country Club", place: "Laurel, MS", role: "Golf Shop Assistant", dates: "TODO: dates" },
     { org: "Chick-fil-A", place: "Laurel, MS", role: "TODO: role", dates: "TODO: dates" },
   ],
 
@@ -247,7 +245,15 @@ window.SITE = {
     },
   ],
   certifications: [
-    { name: "CompTIA Network+", detail: "N10-009", year: "2026" },
+    {
+      name: "CompTIA Network+",
+      detail: "N10-009",
+      issuer: "CompTIA",
+      year: "2026",
+      // Save a picture of the certificate at this path (JPG or PNG; change the name to match).
+      image: "assets/img/network-plus.jpg",
+      url: "",   // optional: your Credly / CompTIA verification link
+    },
   ],
 
   /* ---------------------------------------------------------------- skills */

@@ -320,16 +320,29 @@
       }).join("") + "</div>" +
       ((S.certifications || []).length ?
         '<div class="certs reveal"><span class="label mono">// certifications</span><ul>' + S.certifications.map(function (c) {
-          return '<li class="cert">' + icon("badge") + "<span><strong>" + fmt(c.name) + "</strong>" +
-            (c.detail ? ' <span class="mono c-dim">' + fmt(c.detail) + "</span>" : "") + "</span>" +
-            (c.year ? '<span class="mono c-dim">' + fmt(c.year) + "</span>" : "") + "</li>";
+          return '<li class="cert' + (c.image ? " cert--img" : "") + '">' +
+            (c.image ? '<a class="cert__img" href="' + esc(c.image) + '" target="_blank" rel="noopener" aria-label="Open the ' + esc(c.name) + ' certificate">' +
+              '<img src="' + esc(c.image) + '" alt="' + esc(c.name) + ' certificate" loading="lazy" decoding="async"></a>' : "") +
+            '<div class="cert__body">' + icon("badge") + "<div><h3>" + fmt(c.name) + "</h3>" +
+              '<p class="mono c-dim">' + [c.detail, c.issuer, c.year].filter(Boolean).map(fmt).join(" · ") + "</p>" +
+              (c.url ? '<p><a class="mono small" href="' + esc(c.url) + '" target="_blank" rel="noopener">verify ' + icon("external") + "</a></p>" : "") +
+            "</div></div></li>";
         }).join("") + "</ul></div>" : "") +
       "</div>";
   }
 
+  // A certificate image that isn't there yet shows a clear placeholder.
+  function wireCertImages() {
+    $$(".cert__img img").forEach(function (img) {
+      img.addEventListener("error", function () {
+        img.parentNode.innerHTML = '<div class="ph">' + icon("badge") + '<span class="mono">add ' + esc(img.getAttribute("src")) + "</span></div>";
+      });
+    });
+  }
+
   /* ------------------------------------------------------------- skills */
   function renderSkills() {
-    $("#skills").innerHTML = '<div class="wrap">' + secHead("05", "skills", "skills", "each group: strongest first →") +
+    $("#skills").innerHTML = '<div class="wrap">' + secHead("05", "skills", "skills") +
       '<div class="skills">' + S.skills.map(function (g) {
         return '<section class="card skill reveal"><h3 class="mono">' + icon(g.icon, "skill__ic") + esc(g.group) + "</h3>" +
           '<ol class="skill__list">' + g.items.map(function (it, i) {
@@ -478,6 +491,7 @@
   $("#year").textContent = new Date().getFullYear();
 
   wireTabs();
+  wireCertImages();
   themeToggle();
   mobileMenu();
   navState();
