@@ -48,33 +48,44 @@
   --grid: rgba(122, 162, 247, 0.05);
 }
 
-/* ---------- Tokyo Night Day (light) ---------- */
+/* ---------- Light: monochrome (black, white and grays) ---------- */
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #e1e2e7;
-  --bg-deep: #d5d6db;
-  --surface: #eceef3;
-  --surface-2: #e4e6ee;
-  --line: #c4c8da;
-  --line-2: #a8aecb;
-  --fg: #3760bf;
-  --fg-2: #4a5b9a;
-  --muted: #6172b0;
-  --dim: #8990b3;
-  --blue: #2e7de9;
-  --cyan: #007197;
-  --purple: #9854f1;
-  --green: #587539;
-  --teal: #118c74;
-  --orange: #b15c00;
-  --yellow: #8c6c3e;
-  --red: #f52a65;
+  --bg: #fafafa;
+  --bg-deep: #f2f2f2;
+  --surface: #ffffff;
+  --surface-2: #f5f5f5;
+  --line: #e4e4e4;
+  --line-2: #cfcfcf;
+  --fg: #111111;
+  --fg-2: #3a3a3a;
+  --muted: #6b6b6b;
+  --dim: #9a9a9a;
+  /* the accent "colors" are all shades of gray in this theme */
+  --blue: #111111;
+  --cyan: #2b2b2b;
+  --purple: #555555;
+  --green: #111111;
+  --teal: #444444;
+  --orange: #8a5a00;
+  --yellow: #555555;
+  --red: #9a9a9a;
   --on-accent: #ffffff;
-  --glow: rgba(46, 125, 233, 0.14);
-  --glow-2: rgba(152, 84, 241, 0.1);
-  --shadow: 0 10px 30px -14px rgba(55, 96, 191, 0.35);
-  --grid: rgba(55, 96, 191, 0.06);
+  --glow: transparent;
+  --glow-2: transparent;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -16px rgba(0, 0, 0, 0.18);
+  --grid: transparent;
 }
+/* Light-only refinements: solid black type and buttons, no color glows. */
+[data-theme="light"] .hero__name { background: none; color: var(--fg); }
+[data-theme="light"] .btn--primary { background: #111; box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.45); }
+[data-theme="light"] .btn--primary:hover { background: #2a2a2a; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5); }
+[data-theme="light"] .hero__side::before { display: none; }
+[data-theme="light"] .dots i { background: #d0d0d0; }
+[data-theme="light"] .feature::before { background: #111; height: 2px; }
+[data-theme="light"] .resume__preview:hover,
+[data-theme="light"] .cert__img:hover { box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.35); }
+[data-theme="light"] .timeline::before { background: linear-gradient(#111, #cfcfcf, transparent); }
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -524,4 +535,8 @@ code {
 }
 @media (max-width: 350px) {
   .email .btn--lg { font-size: 0.76rem; }
+}
+@media (max-width: 640px) {
+  [data-theme="light"] .tab[aria-selected="true"] { background: #111; border-color: #111; color: #fff; }
+  [data-theme="light"] .tab[aria-selected="true"] .tab__idx { color: #9a9a9a; }
 }
