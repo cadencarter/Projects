@@ -82,7 +82,7 @@
 [data-theme="light"] .btn--primary:hover { background: #2a2a2a; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5); }
 [data-theme="light"] .hero__side::before { display: none; }
 [data-theme="light"] .dots i { background: #d0d0d0; }
-[data-theme="light"] .feature::before { background: #111; height: 2px; }
+[data-theme="light"] .feature::before { display: none; }
 [data-theme="light"] .resume__preview:hover,
 [data-theme="light"] .cert__img:hover { box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.35); }
 [data-theme="light"] .timeline::before { background: linear-gradient(#111, #cfcfcf, transparent); }
