@@ -190,7 +190,7 @@
         '<div class="panel__text">' +
           "<h4>" + fmt(a.name) + "</h4>" +
           '<p class="panel__sum">' + fmt(a.summary) + "</p>" +
-          (a.detect ? '<p class="panel__id mono"><span class="c-dim">id&nbsp;→</span> ' + fmt(a.detect) + "</p>" : "") +
+          (a.detect ? '<p class="panel__id mono"><span class="c-dim">link&nbsp;→</span> ' + fmt(a.detect) + "</p>" : "") +
           bullets(a.points) +
           (a.credit ? '<p class="credit"><span class="mono c-dim">// credit</span> ' + fmt(a.credit) + "</p>" : "") +
           chips(a.tech) +

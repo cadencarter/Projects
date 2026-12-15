@@ -65,7 +65,7 @@ window.SITE = {
     ],
     overview: [
       "Aerial Matrix tracks a person with a lightweight YOLO model and follows them, using the target's bounding box to work out which way to move. Payloads aren't built into the airframe: they're swappable attachments that stream their data to the drone over USB and Wi-Fi.",
-      "An ESP32-S3 hub works out which attachment is plugged into its USB-C port from how that attachment ties the `D-` and `D+` lines to ground, then shows that attachment's controls on a live web dashboard. Each attachment is a complete subsystem that was brought up and checked on the bench before it went on the drone.",
+      "An ESP32-S3 hub collects it all and shows each attachment's controls and readings on a live web dashboard. The light takes its controls over the hub's USB-C port; the GPS and vision attachments send their information over Wi-Fi. Each attachment is a complete subsystem that was brought up and checked on the bench before it went on the drone.",
     ],
     // Work on the project beyond the attachments.
     beyond: [
@@ -78,10 +78,11 @@ window.SITE = {
       chip: "ESP32-S3",
       points: [
         "Runs a Wi-Fi access point and web server; the dashboard asks the hub for its status every 2 s and swaps to the right attachment panel.",
-        "Identifies attachments from the native USB-C port's `D-`/`D+` lines (internal pull-ups, attachments pull lines to ground), requiring 3 identical reads before it trusts a change.",
+        "Sends the light attachment its controls over the USB-C port's data lines, and receives the other attachments' readings over Wi-Fi, counting one as connected while its data keeps arriving.",
+        "Designed the USB-C port for future attachments: an ID resistor in each attachment and a reference resistor in the hub form a voltage divider, with resistance values calculated so each attachment type reads as its own voltage and can be identified the moment it's plugged in.",
         "A custom web-server loop drops idle browser connections after 300 ms, so button presses on the page respond immediately instead of waiting up to 5 s behind them.",
       ],
-      tech: ["ESP32-S3", "C++", "PlatformIO", "Wi-Fi SoftAP", "HTTP", "UDP", "HTML/CSS/JS"],
+      tech: ["ESP32-S3", "C++", "PlatformIO", "Wi-Fi SoftAP", "HTTP", "UDP", "Voltage-divider ID", "HTML/CSS/JS"],
     },
     attachments: [
       {
@@ -89,7 +90,7 @@ window.SITE = {
         short: "Light",
         name: "Light attachment",
         summary: "Replaces a six-mode lamp's physical button with microcontroller control from the drone's web dashboard.",
-        detect: "`D-` and `D+` both pulled to ground",
+        detect: "USB-C: the hub sends button presses over the port's data lines",
         points: [
           "The hub presses the lamp's only button by driving `D+` through a 330 Ω resistor into an optocoupler, so the lamp's own circuit stays electrically isolated from the hub.",
           "The lamp can't report its state, so the hub tracks the mode by counting presses (Off → Spotlight → Floodlight → Ultra Bright → Red → Flashing Red) and models the lamp's idle timeout.",
@@ -107,7 +108,7 @@ window.SITE = {
         short: "Grove AI",
         name: "Grove Vision AI V2 attachment",
         summary: "Detects people on-board with a Grove Vision AI V2 and raises an alert line, with no cloud in the loop.",
-        detect: "",
+        detect: "Wi-Fi: detection results to the hub",
         points: [
           "A Seeed XIAO ESP32-C3 requests inferences from the Grove Vision AI V2 over I²C; the model runs on the vision module itself.",
           "A person (class 0) at 60%+ confidence drives the `D0` alert pin high; any capture error forces it low, so a fault can never look like a detection.",
@@ -126,7 +127,7 @@ window.SITE = {
         short: "Portenta",
         name: "Portenta H7 vision attachment",
         summary: "The same on-board person detection as the Grove attachment, on faster hardware with a model built in Edge Impulse.",
-        detect: "",
+        detect: "Wi-Fi: detection results to the hub",
         points: [
           "Does the same job as the Grove Vision AI V2 attachment: spots a person on-board and raises an alert, with no cloud in the loop.",
           "Built on the Arduino Portenta H7 (dual-core Cortex-M7 + M4) with the Portenta Vision Shield camera; the stronger hardware runs detection at a higher frame rate.",
@@ -141,7 +142,7 @@ window.SITE = {
         short: "GPS + Env",
         name: "GPS & environment attachment",
         summary: "A low-power wireless payload that streams position, temperature, humidity, pressure and an air-quality score.",
-        detect: "Only `D+` pulled to ground, then confirmed by its Wi-Fi data",
+        detect: "Wi-Fi: JSON readings to the hub over UDP",
         points: [
           "An ESP32-C3 reads an ATGM336H GPS over UART (NMEA at 9600 baud, parsed with TinyGPS++) and a Bosch BME680 over I²C.",
           "Built an air-quality score without Bosch's closed-source library: 75% gas resistance against a learned clean-air baseline, 25% humidity against an ideal 40% RH, mapped to a 0–500 IAQ-style scale.",
@@ -155,7 +156,7 @@ window.SITE = {
     ],
     takeaways: [
       "Bringing up hardware means designing for quirks you only find on the bench, then writing them down.",
-      "One small, well-defined interface (two data lines, one Wi-Fi protocol) keeps very different subsystems interchangeable.",
+      "Design the connector for attachments that don't exist yet: resistor-based IDs leave room for new payloads without redesigning the hub.",
       "Fail safe: on any error, outputs go to a known state and the UI says so.",
     ],
   },
