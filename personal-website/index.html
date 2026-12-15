@@ -28,6 +28,8 @@
       var saved = localStorage.getItem("theme");
       var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = dark ? "dark" : "light";
+      // No color fades while the page loads; main.js turns them back on.
+      document.documentElement.classList.add("no-fade");
     })();
   </script>
 

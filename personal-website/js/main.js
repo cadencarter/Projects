@@ -507,6 +507,10 @@
   navState();
   reveal();
   typing();
+  // Colors are painted in their final state; allow fades from now on.
+  requestAnimationFrame(function () { requestAnimationFrame(function () {
+    document.documentElement.classList.remove("no-fade");
+  }); });
 
   // Lists every placeholder still on the page in the browser console.
   var todos = $$(".todo").map(function (t) { return t.textContent; });

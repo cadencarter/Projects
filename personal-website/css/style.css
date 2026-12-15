@@ -87,6 +87,8 @@
 [data-theme="light"] .timeline::before { background: linear-gradient(#111, #cfcfcf, transparent); }
 
 /* ---------- base ---------- */
+/* Theme colors apply instantly on load (fades only when the toggle is used). */
+.no-fade *:not(.reveal), .no-fade *::before, .no-fade *::after { transition: none !important; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
 body {
