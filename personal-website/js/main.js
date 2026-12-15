@@ -293,7 +293,8 @@
       ((S.earlier || []).length ?
         '<div class="earlier reveal"><span class="label mono">// earlier work</span><ul>' + S.earlier.map(function (x) {
           return "<li><span class=\"earlier__org\">" + fmt(x.org) + (x.place ? ' <span class="c-dim">· ' + fmt(x.place) + "</span>" : "") +
-            '</span><span class="earlier__role">' + fmt(x.role) + '</span><span class="earlier__dates mono">' + fmt(x.dates) + "</span></li>";
+            '</span><span class="earlier__role">' + fmt(x.role) + '</span><span class="earlier__dates mono">' + fmt(x.dates) + "</span>" +
+            ((x.points || []).length ? '<div class="earlier__pts">' + bullets(x.points) + "</div>" : "") + "</li>";
         }).join("") + "</ul></div>" : "") +
       "</div>";
   }

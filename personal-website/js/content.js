@@ -24,14 +24,14 @@ window.SITE = {
     "electrical systems",
     "drone payloads",
     "IoT devices",
-    "hardware that gets tested",
   ],
   intro:
     "Electrical & Computer Engineering graduate from Mississippi State University (Dec 2026). I build embedded systems end to end, from C/C++ firmware and sensor integration to the wireless links and test tooling around them, and I don't call something done until I've measured it.",
   headshot: "assets/img/headshot",          // .webp and .jpg versions both exist
   stats: [
-    { value: "3.9", label: "GPA" },
     { value: "Dec '26", label: "B.S. ECE" },
+    { value: "Network+", label: "CompTIA" },
+    { value: "Tau Beta Pi", label: "Officer" },
   ],
 
   /* ----------------------------------------------------------------- about */
@@ -195,11 +195,11 @@ window.SITE = {
     },
   ],
   // Earlier, non-engineering jobs: shown as a compact list under the timeline.
-  // Fill in role and dates, or delete a line to hide it.
+  // Optional: add points: ["...", "..."] to any of them for 1–2 short bullets.
   earlier: [
-    { org: "Starkville Country Club", place: "Starkville, MS", role: "Golf Shop Assistant", dates: "TODO: dates" },
-    { org: "Laurel Country Club", place: "Laurel, MS", role: "Golf Shop Assistant", dates: "TODO: dates" },
-    { org: "Chick-fil-A", place: "Laurel, MS", role: "TODO: role", dates: "TODO: dates" },
+    { org: "Starkville Country Club", place: "Starkville, MS", role: "Golf Shop Assistant", dates: "Aug 2024 – Present", points: [] },
+    { org: "Laurel Country Club", place: "Laurel, MS", role: "Golf Shop Assistant", dates: "Mar 2023 – Present", points: [] },
+    { org: "Chick-fil-A", place: "Laurel, MS", role: "Team Leader", dates: "May 2020 – Feb 2023", points: [] },
   ],
 
   /* ------------------------------------------------------------- education */
@@ -210,7 +210,7 @@ window.SITE = {
       minor: "Minor in Mathematics",
       dates: "Dec 2026",
       place: "Starkville, MS",
-      gpa: "3.90",
+      gpa: "3.89",
       honors: [
         "Tau Beta Pi, Alumni Relations Coordinator (MS Alpha Chapter)",
         "Eta Kappa Nu, IEEE-HKN (Gamma Omega Chapter)",
@@ -230,7 +230,7 @@ window.SITE = {
       photoAlt: "Caden at Mississippi State University commencement holding a diploma",
     },
     {
-      school: "Jones County Community College",
+      school: "Jones County Junior College",
       degree: "Associate of Arts",
       minor: "Charles Pickering Honors Institute",
       dates: "May 2024",
@@ -249,9 +249,9 @@ window.SITE = {
       name: "CompTIA Network+",
       detail: "N10-009",
       issuer: "CompTIA",
-      year: "2026",
-      // Save a picture of the certificate at this path (JPG or PNG; change the name to match).
-      image: "assets/img/network-plus.jpg",
+      year: "earned Jul 2026 · valid through Jul 2029",
+      // Candidate ID and verification code are covered in this copy.
+      image: "assets/img/network-plus-certificate.jpg",
       url: "",   // optional: your Credly / CompTIA verification link
     },
   ],
