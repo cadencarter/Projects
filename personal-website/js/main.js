@@ -348,7 +348,11 @@
         return '<section class="card skill reveal"><h3 class="mono">' + icon(g.icon, "skill__ic") + esc(g.group) + "</h3>" +
           '<ol class="skill__list">' + g.items.map(function (it, i) {
             return '<li style="--i:' + i + '">' + fmt(it) + "</li>";
-          }).join("") + "</ol></section>";
+          }).join("") + "</ol>" +
+          ((g.learning || []).length ?
+            '<p class="skill__learn-h mono"><span class="pulse" aria-hidden="true"></span>currently learning</p>' +
+            '<ul class="skill__list skill__list--learning">' + g.learning.map(function (it) { return "<li>" + fmt(it) + "</li>"; }).join("") + "</ul>" : "") +
+          "</section>";
       }).join("") + "</div></div>";
   }
 

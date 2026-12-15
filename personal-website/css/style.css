@@ -421,6 +421,9 @@ code {
   color: var(--fg); border: 1px solid var(--line); background: var(--surface-2);
 }
 
+.skill__learn-h { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0 0.5rem; font-size: 0.74rem; color: var(--green); }
+.skill__list--learning li { color: var(--green); border-style: dashed; border-color: color-mix(in srgb, var(--green) 45%, transparent); background: color-mix(in srgb, var(--green) 7%, transparent); }
+
 /* ---------- resume ---------- */
 .resume { display: grid; grid-template-columns: 300px 1fr; gap: 2rem; padding: 1.4rem; align-items: center; }
 .resume__preview { display: block; aspect-ratio: 8.5 / 11; border-radius: 10px; overflow: hidden; border: 1px solid var(--line-2); background: #fff; transition: transform .25s, box-shadow .25s, border-color .25s; }
