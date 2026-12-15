@@ -172,7 +172,7 @@ window.SITE = {
   ],
 
   /* ------------------------------------------------------------ experience */
-  // Newest first.
+  // Newest first, by start date.
   experience: [
     {
       title: "Rapid Response Engineer",
@@ -198,33 +198,44 @@ window.SITE = {
       ],
       tech: ["Firewalls", "Managed switches", "Wireless APs", "Pre-deployment testing"],
     },
-  ],
-  // Earlier, non-engineering jobs: shown as a compact list under the timeline.
-  // Optional: add points: ["...", "..."] to any of them for 1–2 short bullets.
-  earlier: [
     {
-      org: "Starkville Country Club", place: "Starkville, MS", role: "Golf Shop Assistant", dates: "Aug 2024 – Present",
+      title: "Golf Shop Assistant",
+      org: "Starkville Country Club",
+      place: "Starkville, MS",
+      dates: "Aug 2024 – Present",
       points: [
         "Help members with their golf equipment and merchandise needs.",
         "Handle sales transactions in the golf shop.",
       ],
+      tech: ["Customer service", "Point of sale"],
     },
     {
-      org: "Laurel Country Club", place: "Laurel, MS", role: "Golf Shop Assistant", dates: "Mar 2023 – Present",
+      title: "Golf Shop Assistant",
+      org: "Laurel Country Club",
+      place: "Laurel, MS",
+      dates: "Mar 2023 – Present",
       points: [
         "Help members with their golf equipment and merchandise needs, and handle sales transactions.",
         "Support the club's golf simulator, troubleshooting and fixing it when it breaks down.",
       ],
+      tech: ["Customer service", "Point of sale", "Simulator break/fix"],
     },
     {
-      org: "Chick-fil-A", place: "Laurel, MS", role: "Team Leader", dates: "May 2020 – Feb 2023",
+      title: "Team Leader",
+      org: "Chick-fil-A",
+      place: "Laurel, MS",
+      dates: "May 2020 – Feb 2023",
       points: [
         "Assisted the manager with day-to-day restaurant operations.",
         "Trained new team members.",
         "Worked both front of house and back of house, learning the business from start to finish.",
       ],
+      tech: ["Leadership", "Training", "Operations"],
     },
   ],
+  // Optional compact list under the timeline (same fields as above, with
+  // "role" instead of "title"). Empty hides it.
+  earlier: [],
 
   /* ------------------------------------------------------------- education */
   education: [
