@@ -342,7 +342,12 @@ code {
 .ph .ic { width: 2rem; height: 2rem; }
 .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
 .gallery__item:first-child { grid-column: 1 / -1; }
-.gallery__item img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); transition: transform .3s; }
+.gallery__item { display: block; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); }
+.gallery__item img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s; }
+/* A single photo keeps its own shape (portrait or landscape). */
+.gallery__item:only-child img { aspect-ratio: auto; height: auto; max-height: 560px; }
+.panel--text { grid-template-columns: 1fr; }
+.panel--text .panel__text { max-width: 48rem; }
 .gallery__item:hover img { transform: scale(1.02); }
 
 .takeaways { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }

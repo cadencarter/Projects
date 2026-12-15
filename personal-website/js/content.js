@@ -8,8 +8,8 @@
    - Wrap a word in `backticks` to show it in the monospace "code" style.
    - Lists are shown in the order written here (most proficient / most
      important first).
-   - Images: put files in assets/img/ and give their path below. An empty
-     images list shows a "photo coming soon" frame instead.
+   - Images: put files in assets/img/ and give their path below. With an
+     empty images list the photo area is left out.
    - An optional field left as "" (or an empty list []) is simply hidden.
    ========================================================================= */
 
@@ -98,7 +98,9 @@ window.SITE = {
         ],
         tech: ["ESP32-S3", "Optocoupler", "GPIO timing", "C++", "Web UI"],
         credit: "",
-        images: [],   // e.g. ["assets/img/light-1.jpg", "assets/img/light-2.jpg"]
+        images: [
+          { src: "assets/img/light-attachment.jpg", alt: "The light attachment mounted under the drone, with its USB-C connector beside the lamp" },
+        ],
       },
       {
         id: "grove",
@@ -115,7 +117,9 @@ window.SITE = {
         tech: ["XIAO ESP32-C3", "Grove Vision AI V2", "I²C", "ArduinoJson", "Web Serial", "JavaScript"],
         // Shown under the bullets. Delete the text if you'd rather not include it.
         credit: "Teammate Josh helped get the module to flash and reworked my viewer so it's easier to run and view locally.",
-        images: [],
+        images: [
+          { src: "assets/img/grove-attachment.jpg", alt: "The Grove Vision AI V2 attachment on the drone, camera facing forward above two USB-C ports" },
+        ],
       },
       {
         id: "portenta",

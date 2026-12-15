@@ -162,15 +162,14 @@
       "</svg>";
   }
 
+  // Each image is a path, or { src, alt } to describe it for screen readers.
   function gallery(a) {
-    if (a.images && a.images.length) {
-      return '<div class="gallery">' + a.images.map(function (src, i) {
-        return '<a href="' + esc(src) + '" target="_blank" rel="noopener" class="gallery__item">' +
-          '<img src="' + esc(src) + '" alt="' + esc((isTodo(a.name) ? "Attachment" : a.name) + " photo " + (i + 1)) + '" loading="lazy" decoding="async"></a>';
-      }).join("") + "</div>";
-    }
-    return '<div class="ph" role="img" aria-label="Photo coming soon">' + icon("camera") +
-      '<span class="mono">photo coming soon</span></div>';
+    return '<div class="gallery">' + a.images.map(function (img, i) {
+      var src = typeof img === "string" ? img : img.src;
+      var alt = (typeof img === "string" ? "" : img.alt) || a.name + " photo " + (i + 1);
+      return '<a href="' + esc(src) + '" target="_blank" rel="noopener" class="gallery__item">' +
+        '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"></a>';
+    }).join("") + "</div>";
   }
 
   function renderProjects() {
@@ -186,7 +185,8 @@
     }).join("");
 
     var panels = f.attachments.map(function (a, i) {
-      return '<div class="panel" role="tabpanel" id="panel-' + esc(a.id) + '" aria-labelledby="tab-' + esc(a.id) + '"' + (i === 0 ? "" : " hidden") + ">" +
+      var hasMedia = (a.images || []).length > 0;
+      return '<div class="panel' + (hasMedia ? "" : " panel--text") + '" role="tabpanel" id="panel-' + esc(a.id) + '" aria-labelledby="tab-' + esc(a.id) + '"' + (i === 0 ? "" : " hidden") + ">" +
         '<div class="panel__text">' +
           "<h4>" + fmt(a.name) + "</h4>" +
           '<p class="panel__sum">' + fmt(a.summary) + "</p>" +
@@ -195,7 +195,7 @@
           (a.credit ? '<p class="credit"><span class="mono c-dim">// credit</span> ' + fmt(a.credit) + "</p>" : "") +
           chips(a.tech) +
         "</div>" +
-        '<div class="panel__media">' + gallery(a) + "</div>" +
+        (hasMedia ? '<div class="panel__media">' + gallery(a) + "</div>" : "") +
       "</div>";
     }).join("");
 
