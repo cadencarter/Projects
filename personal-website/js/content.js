@@ -31,7 +31,6 @@ window.SITE = {
   headshot: "assets/img/headshot",          // .webp and .jpg versions both exist
   stats: [
     { value: "Dec '26", label: "B.S. ECE" },
-    { value: "Network+", label: "CompTIA" },
     { value: "Jan '27", label: "Available" },
   ],
 
