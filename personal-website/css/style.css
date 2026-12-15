@@ -260,7 +260,7 @@ code {
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.8rem; }
 .stat dt { font-size: 0.68rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
 .stat dd { margin: 0.15rem 0 0; font: 700 1.1rem "JetBrains Mono", monospace; color: var(--fg); white-space: nowrap; }
-.stat:first-child dd { color: var(--green); }
+.stat:last-child dd { color: var(--green); }
 
 /* ---------- about ---------- */
 .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: start; }

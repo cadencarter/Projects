@@ -90,7 +90,7 @@
             '<a class="btn btn--ghost" href="#contact">Contact</a>' +
           "</div>" +
           '<ul class="hero__meta mono reveal">' +
-            "<li>" + icon("pin") + esc(S.location) + "</li>" +
+            "<li>" + icon("pin") + esc(S.location) + (S.relocation ? ' <span class="c-green">· ' + esc(S.relocation) + "</span>" : "") + "</li>" +
             (S.contact.links || []).filter(function (l) { return l.url; }).map(function (l) {
               return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + icon(l.icon) + esc(l.label) + "</a></li>";
             }).join("") +

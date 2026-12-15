@@ -18,6 +18,7 @@ window.SITE = {
   name: "Caden Carter",
   title: "Computer Engineer",
   location: "Laurel, MS, USA",
+  relocation: "open to relocation",   // shown next to the location in the header; "" hides it
   // Rotating phrases typed out in the header ("I build …").
   focus: [
     "embedded firmware",
@@ -31,6 +32,7 @@ window.SITE = {
   stats: [
     { value: "Dec '26", label: "B.S. ECE" },
     { value: "Network+", label: "CompTIA" },
+    { value: "Jan '27", label: "Available" },
   ],
 
   /* ----------------------------------------------------------------- about */
@@ -296,7 +298,7 @@ window.SITE = {
   contact: {
     blurb: "Hiring for embedded, electrical or avionics systems roles? I'd like to hear about it. Email is the fastest way to reach me.",
     email: "cadenmcarter05@gmail.com",
-    note: "",   // optional, e.g. "Open to relocation"
+    note: "Available January 2027 · open to relocation",   // "" hides it
     links: [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/caden-m-carter", icon: "linkedin" },
       { label: "GitHub", url: "https://github.com/cadencarter", icon: "github" },
