@@ -82,7 +82,6 @@
 [data-theme="light"] .btn--primary:hover { background: #2a2a2a; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5); }
 [data-theme="light"] .hero__side::before { display: none; }
 [data-theme="light"] .dots i { background: #d0d0d0; }
-[data-theme="light"] .feature::before { display: none; }
 [data-theme="light"] .resume__preview:hover,
 [data-theme="light"] .cert__img:hover { box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.35); }
 [data-theme="light"] .timeline::before { background: linear-gradient(#111, #cfcfcf, transparent); }
@@ -287,10 +286,6 @@ code {
 
 /* ---------- projects ---------- */
 .feature { padding: clamp(1.3rem, 3vw, 2.2rem); position: relative; overflow: hidden; }
-.feature::before {
-  content: ""; position: absolute; inset: 0 0 auto; height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--teal));
-}
 .feature__top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.2rem; align-items: start; }
 .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--green); margin-bottom: 0.5rem; }
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 var(--green); animation: pulse 2s infinite; }
