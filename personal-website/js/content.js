@@ -139,8 +139,8 @@ window.SITE = {
       },
       {
         id: "gps",
-        short: "GPS + Env",
-        name: "GPS & environment attachment",
+        short: "GPS + Sensors",
+        name: "GPS & environmental sensors attachment",
         summary: "A low-power wireless payload that streams position, temperature, humidity, pressure and an air-quality score.",
         detect: "Wi-Fi: JSON readings to the hub over UDP",
         points: [
