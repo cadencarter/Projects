@@ -296,8 +296,14 @@ window.SITE = {
   // Optional "learning" list per group: shown under it as "currently learning".
   skills: [
     { group: "Languages", icon: "code", items: ["C", "C++", "Python", "JavaScript", "HTML / CSS", "Verilog / VHDL"], learning: ["Rust"] },
-    { group: "Microcontrollers & Boards", icon: "chip", items: ["ESP32 (S3, C3)", "Arduino Portenta H7", "Seeed XIAO", "Raspberry Pi Pico"] },
-    { group: "RTOS & Firmware", icon: "layers", items: ["FreeRTOS", "Bare metal", "Zephyr RTOS"] },
+    {
+      group: "Embedded & RTOS", icon: "chip",
+      // "subgroups" splits one card into labeled rows.
+      subgroups: [
+        { label: "rtos & firmware", items: ["FreeRTOS", "Bare metal", "Zephyr RTOS"] },
+        { label: "boards", items: ["ESP32 (S3, C3)", "Arduino Portenta H7", "Seeed XIAO", "Raspberry Pi Pico"] },
+      ],
+    },
     { group: "Interfaces & Wireless", icon: "bus", items: ["I²C", "UART", "SPI", "USB", "Wi-Fi", "BLE", "UDP / HTTP"] },
     { group: "Hardware & Networking", icon: "scope", items: ["Hardware diagnostics", "Oscilloscopes", "NI VirtualBench", "Sensor integration", "Firewalls & switches", "Wireless APs"] },
     { group: "ML & Data", icon: "brain", items: ["OpenCV", "NumPy", "PyTorch", "Pandas", "YOLO"] },

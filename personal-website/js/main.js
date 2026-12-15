@@ -347,9 +347,13 @@
     $("#skills").innerHTML = '<div class="wrap">' + secHead("05", "skills", "skills") +
       '<div class="skills">' + S.skills.map(function (g) {
         return '<section class="card skill reveal"><h3 class="mono">' + icon(g.icon, "skill__ic") + esc(g.group) + "</h3>" +
+          (g.subgroups ? g.subgroups.map(function (sg) {
+            return '<p class="skill__sub mono">// ' + esc(sg.label) + "</p>" +
+              '<ol class="skill__list">' + sg.items.map(function (it) { return "<li>" + fmt(it) + "</li>"; }).join("") + "</ol>";
+          }).join("") :
           '<ol class="skill__list">' + g.items.map(function (it, i) {
             return '<li style="--i:' + i + '">' + fmt(it) + "</li>";
-          }).join("") + "</ol>" +
+          }).join("") + "</ol>") +
           ((g.learning || []).length ?
             '<p class="skill__learn-h mono"><span class="pulse" aria-hidden="true"></span>currently learning</p>' +
             '<ul class="skill__list skill__list--learning">' + g.learning.map(function (it) { return "<li>" + fmt(it) + "</li>"; }).join("") + "</ul>" : "") +

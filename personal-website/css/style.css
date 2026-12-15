@@ -416,8 +416,6 @@ code {
 /* ---------- skills ---------- */
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .skill { padding: 1.2rem 1.3rem; }
-/* A lone card on the last row spans the full width. */
-.skill:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
 .skill h3 { display: flex; align-items: center; gap: 0.55rem; font-size: 0.95rem; margin-bottom: 0.9rem; }
 .skill__ic { color: var(--accent); width: 1.3em; height: 1.3em; }
 .skill:nth-child(3n+2) .skill__ic { color: var(--purple); }
@@ -428,6 +426,8 @@ code {
   color: var(--fg); border: 1px solid var(--line); background: var(--surface-2);
 }
 
+.skill__sub { font-size: 0.72rem; color: var(--dim); margin: 0 0 0.45rem; }
+.skill__list + .skill__sub { margin-top: 0.9rem; }
 .skill__learn-h { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0 0.5rem; font-size: 0.74rem; color: var(--green); }
 .skill__list--learning li { color: var(--green); border-style: dashed; border-color: color-mix(in srgb, var(--green) 45%, transparent); background: color-mix(in srgb, var(--green) 7%, transparent); }
 
@@ -490,13 +490,10 @@ code {
   .window__img img { aspect-ratio: 1 / 1; }
   .feature__fig { position: static; max-width: 520px; width: 100%; margin-inline: auto; }
   .grid-3, .skills { grid-template-columns: 1fr 1fr; }
-  .skill:last-child:nth-child(3n+1) { grid-column: auto; }
-  .skill:last-child:nth-child(2n+1) { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .hero__side { max-width: 300px; }
   .grid-3, .skills { grid-template-columns: 1fr; }
-  .skill:last-child:nth-child(2n+1) { grid-column: auto; }
   .edu__card--photo { grid-template-columns: 1fr; }
   .edu__photo { border-left: 0; border-top: 1px solid var(--line); order: -1; }
   .edu__photo img { min-height: 0; aspect-ratio: 4 / 3; }
