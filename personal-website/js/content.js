@@ -31,7 +31,6 @@ window.SITE = {
   stats: [
     { value: "Dec '26", label: "B.S. ECE" },
     { value: "Network+", label: "CompTIA" },
-    { value: "Tau Beta Pi", label: "Officer" },
   ],
 
   /* ----------------------------------------------------------------- about */
@@ -197,9 +196,28 @@ window.SITE = {
   // Earlier, non-engineering jobs: shown as a compact list under the timeline.
   // Optional: add points: ["...", "..."] to any of them for 1–2 short bullets.
   earlier: [
-    { org: "Starkville Country Club", place: "Starkville, MS", role: "Golf Shop Assistant", dates: "Aug 2024 – Present", points: [] },
-    { org: "Laurel Country Club", place: "Laurel, MS", role: "Golf Shop Assistant", dates: "Mar 2023 – Present", points: [] },
-    { org: "Chick-fil-A", place: "Laurel, MS", role: "Team Leader", dates: "May 2020 – Feb 2023", points: [] },
+    {
+      org: "Starkville Country Club", place: "Starkville, MS", role: "Golf Shop Assistant", dates: "Aug 2024 – Present",
+      points: [
+        "Help members with their golf equipment and merchandise needs.",
+        "Handle sales transactions in the golf shop.",
+      ],
+    },
+    {
+      org: "Laurel Country Club", place: "Laurel, MS", role: "Golf Shop Assistant", dates: "Mar 2023 – Present",
+      points: [
+        "Help members with their golf equipment and merchandise needs, and handle sales transactions.",
+        "Support the club's golf simulator, troubleshooting and fixing it when it breaks down.",
+      ],
+    },
+    {
+      org: "Chick-fil-A", place: "Laurel, MS", role: "Team Leader", dates: "May 2020 – Feb 2023",
+      points: [
+        "Assisted the manager with day-to-day restaurant operations.",
+        "Trained new team members.",
+        "Worked both front of house and back of house, learning the business from start to finish.",
+      ],
+    },
   ],
 
   /* ------------------------------------------------------------- education */
